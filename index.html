@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <title>随机建议</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <meta name="format-detection" content="telephone=no">
   <!-- <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet"> -->
   <style>
     /* 这里是样式表，用于控制页面布局和样式 */
@@ -253,7 +254,7 @@
         document.getElementById("result-display").innerHTML = "数据加载中...";
       }
     }
-    
+
     function randomSongs() {
       if (wordsData.songs && wordsData.songs.length > 0) {
         var randomIndex = Math.floor(Math.random() * wordsData.songs.length);
