@@ -9,12 +9,22 @@
   <!-- <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet"> -->
   <style>
     /* 这里是样式表，用于控制页面布局和样式 */
+
+    /* 全局禁用双击放大 */
+    * {
+      touch-action: manipulation;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
     body {
       font-family: Arial, sans-serif;
       background-color: #fff;
       margin: 0;
       padding: 0;
-
     }
 
     .pageBox {
