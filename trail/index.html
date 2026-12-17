@@ -12,7 +12,7 @@ main,form,section,label{min-width:0;max-width:100%}
 @media(max-width:680px){
 body{padding:16px 5%}main{width:100%;grid-template-columns:minmax(0,1fr);border-radius:20px}
 section{min-height:0;height:clamp(112px,22vh,165px);padding:20px 22px}
-section svg{height:100%}form{padding:22px 24px 26px}h1{font-size:22px;margin:0 0 16px}
+section svg{height:100%}section strong{margin:3px 0;font-size:22px}section{padding-top:12px}section svg path:first-of-type{opacity:.75}form{padding:22px 24px 26px}h1{font-size:22px;margin:0 0 16px}
 label{margin-top:14px}input{height:46px;padding:10px 12px}p{margin:8px 0 0}button{margin-top:4px}
 }
 @media(max-height:490px) and (max-width:680px){section{display:none}body{align-items:start}}
@@ -22,7 +22,7 @@ label{margin-top:14px}input{height:46px;padding:10px 12px}p{margin:8px 0 0}butto
 <script>
 (()=>{
 if(location.hash)history.replaceState(null,'',location.pathname)
-const form=document.querySelector('form'),msg=document.querySelector('p'),btn=form.querySelector('button'),key='trailSession'
+if(innerWidth<=680)document.querySelector('svg').setAttribute('viewBox','0 -115 460 635');const form=document.querySelector('form'),msg=document.querySelector('p'),btn=form.querySelector('button'),key='trailSession'
 async function enter(token){
 if(!token&&form.querySelector('#pass').value!==''){msg.textContent='密码错误';form.querySelector('#pass').value='';return}
 btn.disabled=true;msg.textContent='正在连接…'
