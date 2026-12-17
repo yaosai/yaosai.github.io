@@ -16,33 +16,55 @@ art+='<path fill="'+['#c0b88b','#89a18a','#518074','#2a5c54','#133e39'][j]+'" d=
 $('art').innerHTML=art
 const names=['抵达腾冲','森林徒步','界头田野','领物休整','比赛日','古镇慢行','前往芒市','返程长沙'],plans=['长沙飞腾冲，机场取车。入住后在市区吃晚饭，确认异地还车手续。','预留一条森林路线。等拿到轨迹后，对比爬升、海拔、开放情况和赛道重合度。沿途随缘观察动植物。','界头镇拍田园与山脊。看花期和天气决定是否改去火山地热景区。','按组委会通知领物、核对装备和接驳。下午留给休息。','3 月 21 日 · 高黎贡超级山径赛 TCZ35。分区、发枪时间与起终点待参赛手册确认。','和顺古镇喝咖啡、拍街巷。按恢复情况决定是否去北海湿地。','自驾到芒市，下午逛市场，傍晚拍金塔，晚餐试试傣味。','芒市吃早餐，留出加油、还车和候机时间，飞回长沙。']
 let data=JSON.parse($('seed').textContent),online=false,key='trail35-'+(data.copy||location.pathname),tab=0,day=0
-if(!online)try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
-let state='修改仅保存在此浏览器',pending=new Set()
+const token=location.origin==='https://yaosai123.cn'&&/^#access=[a-f0-9]{64}$/.test(location.hash)?location.hash.slice(8):''
+online=!!token
+if(online)history.replaceState(null,'',location.pathname)
+else try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
+let state=online?'连接中…':'本机草稿 · 不同步',pending=new Set(),rev={},role='',dirty=false,busy=false,timer
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 function showStatus(s){state=s;if($('status'))$('status').textContent=s}
-function save(k,v){data[k]=v;if(online){pending.add(k);showStatus('正在同步');sync()}else try{localStorage.setItem(key,JSON.stringify(data));showStatus('已保存到此浏览器')}catch{showStatus('请导出保存')}}
-let busy=false
-async function sync(){if(busy)return;busy=true;let patch=Object.fromEntries([...pending].map(k=>[k,data[k]]));try{
-let res=await fetch('data'+location.search,{method:'POST',body:JSON.stringify(patch)});if(!res.ok)throw Error()
-let next=await res.json();for(let k in patch)if(data[k]===patch[k])pending.delete(k)
-let changed=false;for(let k in next)if(!pending.has(k)&&next[k]!==data[k]){data[k]=next[k];changed=true}
-if(changed)dirty=true;if(dirty&&!document.activeElement.matches('input,textarea')){render();dirty=false}
-showStatus(pending.size?'正在同步':'已连接 · 共享行程')
-}catch{showStatus('连接中断 · 重试中')}finally{busy=false}}
-let dirty=false
-function field(k,title,v='',multi=false){let a=' oninput="save(\''+k+'\',this.value)"',x=esc(data[k]??v);return '<label>'+title+'</label>'+(multi?'<textarea rows="3"'+a+'>'+x+'</textarea>':'<input'+a+' value="'+x+'">')}
-function render(){
+function save(k,v){
+data[k]=v
+if(!online){try{localStorage.setItem(key,JSON.stringify(data));showStatus('本机草稿 · 已保存')}catch{showStatus('请导出保存')}return}
+pending.add(k);showStatus('有未保存修改…');clearTimeout(timer);timer=setTimeout(sync,500)
+}
+function refresh(){if(dirty&&!document.activeElement.matches('input,textarea')){dirty=false;render()}}
+async function sync(){
+if(busy)return
+busy=true
+const sent=[...pending].slice(0,10).map(k=>({k,v:data[k],r:rev[k]||0}))
+try{
+const res=await fetch('https://154.36.135.118:28800/trail-sync',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(sent),signal:AbortSignal.timeout(12000),referrerPolicy:'no-referrer'})
+if(!res.ok){showStatus('同步失败 '+res.status+' · 请检查入口或导出备份');return}
+const next=await res.json()
+if(!role){role=next.role;dirty=true}
+for(const c of sent)if(!next.conflict.includes(c.k)&&data[c.k]===c.v)pending.delete(c.k)
+for(const {k,v,r} of next.fields){
+if(next.conflict.includes(k)){
+if(!confirm('同行人也修改了这一项。云端内容为「'+String(v).slice(0,140)+'」。确定用你的版本覆盖？取消将保留云端版本。')){pending.delete(k);document.activeElement.blur()}
+}else if(pending.has(k)&&!sent.some(c=>c.k===k))continue
+rev[k]=r
+if(!pending.has(k)&&data[k]!==v){data[k]=v;dirty=true}
+}
+refresh()
+showStatus(pending.size?'有未保存修改…':(role==='owner'?'发起人':'同行人')+' · 云端已同步')
+}catch{showStatus('暂未同步 · 重试中，请勿关闭')}finally{busy=false}
+}
+window.addEventListener('beforeunload',e=>{if(pending.size){e.preventDefault();e.returnValue=''}})
+document.addEventListener('focusout',()=>setTimeout(refresh,100))
+function field(k,title,v='',multi=false){let lock=role==='guest'&&/^(a|review)/.test(k);let a=(lock?' readonly ':'')+' maxlength=4000 '+' oninput="save(\''+k+'\',this.value)"',x=esc(data[k]??v);return '<label>'+title+'</label>'+(multi?'<textarea rows="3"'+a+'>'+x+'</textarea>':'<input'+a+' value="'+x+'">')}
+function render(){ $('panel').inert=online&&!role;
 $('tabs').innerHTML=['每日行程','出发清单','双人预算','完赛回顾'].map((t,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+t+'</button>').join('')+'<small id=status>'+state+'</small>'
 $('days').innerHTML=names.map((t,i)=>'<button class="'+(!tab&&day===i?'on':'')+'" onclick="day='+i+';tab=0;render()"><b>03.'+(17+i)+' 周'+'三四五六日一二三'[i]+'</b>'+t+(i===4?' <i>●</i>':'')+'</button>').join('')
 let h=''
-if(!tab)h='<small>DAY 0'+(day+1)+'　 /　 03.'+(17+day)+'　·　暂定</small><h2>'+names[day]+'</h2>'+field('p'+day,'当天安排',plans[day],true)+field('h'+day,'住宿与交通',day<6?'腾冲 · 待订':day===6?'芒市 · 待订':'返程')+field('a'+day,'我的备注','',true)+field('b'+day,'同行人备注','',true)
-if(tab===1){let items=['核对报名结果与参赛手册','确认往返机票','预订住宿和异地还车','确认徒步路线与开放情况','按官方清单检查强制装备','越野鞋、背包、软水壶','相机、电池与存储卡'],ids=items.map((_,i)=>String(i)).concat(Object.keys(data).filter(k=>/^taskx/.test(k)).map(k=>k.slice(4))).filter(i=>!data['del'+i]);h='<h2>出发清单 · '+ids.filter(i=>data['ok'+i]).length+' / '+ids.length+'</h2>'+ids.map(i=>'<div class=item><input type=checkbox '+(data['ok'+i]?'checked':'')+' onchange="save(\'ok'+i+'\',this.checked);render()"><input value="'+esc(data['task'+i]??items[i])+'" oninput="save(\'task'+i+'\',this.value)"><button onclick="save(\'del'+i+'\',true);render()">×</button></div>').join('')+'<button onclick="save(\'taskx\'+Date.now(),\'\');render()">＋ 添加事项</button>'}
+if(!tab)h='<small>DAY 0'+(day+1)+'　 /　 03.'+(17+day)+'　·　暂定</small><h2>'+names[day]+'</h2>'+field('p'+day,'当天安排',plans[day],true)+field('h'+day,'住宿与交通',day<6?'腾冲 · 待订':day===6?'芒市 · 待订':'返程')+field('a'+day,'发起人备注 · 双方可见','',true)+field('b'+day,'同行人备注 · 双方可见','',true)
+if(tab===1){let items=['核对报名结果与参赛手册','确认往返机票','预订住宿和异地还车','确认徒步路线与开放情况','按官方清单检查强制装备','越野鞋、背包、软水壶','相机、电池与存储卡'],ids=items.map((_,i)=>String(i)).concat(Object.keys(data).filter(k=>/^taskx/.test(k)).map(k=>k.slice(4))).filter(i=>!data['del'+i]);h='<h2>出发清单 · '+ids.filter(i=>data['ok'+i]).length+' / '+ids.length+'</h2>'+ids.map(i=>'<div class=item><input type=checkbox '+(data['ok'+i]?'checked':'')+' onchange="save(\'ok'+i+'\',this.checked);render()"><input maxlength=4000 value="'+esc(data['task'+i]??items[i])+'" oninput="save(\'task'+i+'\',this.value)"><button onclick="save(\'del'+i+'\',true);render()">×</button></div>').join('')+'<button onclick="save(\'taskx\'+Date.now(),\'\');render()">＋ 添加事项</button>'}
 if(tab===2)h='<h2>两人合计 · 人民币</h2>'+['往返机票','租车、油费与停车','七晚住宿','赛事报名','餐饮与门票','其他'].map((t,i)=>field('cost'+i,t,'')).join('')+'<hr><strong id=sum></strong>'
 if(tab===3)h='<small>2026.11.29　 /　 福建</small><h2>大武夷超级山径赛 · 20K</h2><strong>3:41:32</strong><p>首次越野完赛　·　21.9 km　·　累计爬升 629 m</p><hr>'+field('review','哪些经验想带到高黎贡？','',true)
 $('panel').innerHTML=h;total()}
 function total(){if($('sum')){let s=Array.from({length:6},(_,i)=>Number(data['cost'+i]||0)).reduce((a,b)=>a+b);$('sum').textContent=isFinite(s)?'共 ¥'+s.toFixed(2)+'　人均 ¥'+(s/2).toFixed(2):'请填写数字'}}
 document.addEventListener('input',total)
 function downloadPlan(){let doc=document.documentElement.cloneNode(true);doc.querySelector('#seed').textContent=JSON.stringify({...data,copy:Date.now()}).replaceAll('<','\\u003c');for(let id of ['art','panel','days','tabs'])doc.querySelector('#'+id).innerHTML='';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='高黎贡-'+Date.now()+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-render();
+render();if(online){sync();setInterval(()=>{if(!document.hidden||pending.size)sync()},3000)}
 </script></html>
 
