@@ -1,70 +1,26 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1"><title>山野同行 · 高黎贡 35K</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>山野同行 · 登录</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5eb;color:#173e36;font:15px Arial,"Microsoft YaHei",sans-serif}main,header{width:min(1120px,92%);margin:auto}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:20px 0;justify-content:space-between}strong{font-size:20px}button,input,textarea{font:inherit;color:inherit;border:1px solid #ced6c9;border-radius:9px;background:transparent;padding:10px 14px}button{cursor:pointer}button:hover,.on{background:#173e36;color:white}article{position:relative;overflow:hidden;background:#f1d6a3;border-radius:20px;padding:42px 5%;height:330px}svg{position:absolute;inset:0;width:100%;height:100%}article div{position:relative}h1{font-size:clamp(42px,6vw,82px);letter-spacing:-2px;margin:14px 0 6px}small,b{letter-spacing:1px}article footer{position:absolute;bottom:24px;color:white;font-weight:bold}nav{margin:22px 0}nav button{border:none;font-weight:bold}section{display:grid;grid-template-columns:240px 1fr;gap:24px;margin-bottom:60px}aside button{display:block;width:100%;text-align:left;border:none;margin-bottom:4px;padding:14px}aside b{display:inline-block;width:75px}aside i{color:#df652e}summary{cursor:pointer}main>p,small{font-size:13px}#panel{background:#fffef8;padding:28px;border-radius:16px;border:1px solid #e3e4d6}h2{margin:7px 0 20px}textarea{width:100%;resize:vertical;line-height:1.7;min-height:80px}input:not([type=checkbox]){width:100%;min-width:0}label{display:block;margin:14px 0 7px;font-size:14px}input[type=checkbox]{accent-color:#176451;width:18px;height:18px;vertical-align:middle}hr{border:0;border-top:1px solid #ddd;margin:22px 0}.item{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:10px 0}.item input:checked+input{text-decoration:line-through;opacity:.55}#status{margin-left:auto;color:#577268}p{line-height:1.8} @media(max-width:680px){section{display:block}aside{display:flex;overflow:auto;margin-bottom:12px}aside button{min-width:115px}article{height:280px;padding-top:28px}nav{gap:2px}nav button{padding:10px}#panel{padding:18px}#status{width:100%;margin-top:8px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f2e6;color:#143f35;font:16px Arial,"Microsoft YaHei",sans-serif;min-height:100svh;display:grid;place-items:center;padding:22px}main{width:min(900px,100%);display:grid;grid-template-columns:1.15fr 1fr;border-radius:26px;overflow:hidden;background:#fffef9;box-shadow:0 20px 70px #32492919}section{position:relative;background:#f2d9a8;min-height:510px;padding:44px}svg{position:absolute;inset:0;width:100%;height:100%}strong,small{position:relative;letter-spacing:3px}strong{font-size:32px;display:block;margin:10px 0}form{align-self:center;padding:clamp(24px,5vw,54px)}h1{font-size:26px;margin:0 0 30px}label{display:block;font-size:14px;margin-top:18px}input,button{width:100%;padding:14px;font:inherit;border:1px solid #ced8cf;border-radius:10px;background:transparent;color:inherit;margin-top:8px}input:focus{outline:2px solid #58927d}button{background:#153f36;color:white;cursor:pointer}button:disabled{opacity:.6}p{font-size:14px;min-height:20px;color:#a33817;margin:12px 0 2px}@media(max-width:650px){main{grid-template-columns:1fr}section{min-height:180px;padding:24px}strong{font-size:25px}form{padding:30px}}
 </style>
-<header><strong>⛰ 山野同行　<small>TRAIL LOG</small></strong><button class=on onclick="downloadPlan()">↓　导出离线版</button></header>
-<main><article><svg viewBox="0 0 1100 330" preserveAspectRatio="none" id=art></svg><div><small>云南 · 腾冲　 /　 TCZ 35　飞跃驼峰</small><h1>高黎贡 35K</h1><b>2027.03.17 — 03.24　 ·　 8 天 7 晚</b></div><footer>长沙　✈　腾冲　 →　 芒市　✈　长沙</footer></article>
-<nav id=tabs></nav><section><aside id=days></aside><div id=panel></div></section></main>
-<script type="application/json" id=seed>{}</script>
+<main><section><svg viewBox="0 0 460 520" preserveAspectRatio="none" aria-hidden="true"><circle fill="#ef7845" cx="355" cy="178" r="62"/><path fill="#9ca989" d="M0 260L75 218 96 225 187 180 276 235 322 216 373 228 460 180V520H0Z"/><path fill="#608c78" d="M0 210L67 257 95 251 230 313 340 253 382 267 460 230V520H0Z"/><path fill="#306459" d="M0 368L115 335 162 346 270 310 320 319 460 253V520H0Z"/><path fill="#143f35" d="M0 310L92 364 155 369 257 424 308 408 460 359V520H0Z"/><path stroke="#f6d296" stroke-width="3" stroke-dasharray="5 6" fill="none" d="M80 530Q67 473 208 466T286 406T373 332"/><circle cx="373" cy="332" r="6" fill="#f6d296"/></svg><small>TRAIL LOG</small><strong>山野同行</strong></section>
+<form autocomplete="off"><h1>登录行程簿</h1><label>用户名<input id="user" required maxlength="30" autocapitalize="off"></label><label>密码<input id="pass" type="password" autocomplete="off"></label><p role="alert"></p><button>登录　→</button></form></main>
 <script>
-const $=id=>document.getElementById(id)
-let art='<circle cx="855" cy="100" r="71" fill="#f47840"/>'
-for(let j=0;j<5;j++){
-let d='M0 330 ',n=0
-for(let i=0;i<=1100;i+=2){n=n*.87+Math.random()*7-3.5;let y=210+j*28-i*.105+24*Math.sin(i/88+j*1.8)+10*Math.cos(i/31+j)+n;d+='L'+i+' '+Math.round(y)+' '}
-art+='<path fill="'+['#c0b88b','#89a18a','#518074','#2a5c54','#133e39'][j]+'" d="'+d+'V330Z"/>'}
-$('art').innerHTML=art
-const names=['抵达腾冲','森林徒步','界头田野','领物休整','比赛日','古镇慢行','前往芒市','返程长沙'],plans=['长沙飞腾冲，机场取车。入住后在市区吃晚饭，确认异地还车手续。','预留一条森林路线。等拿到轨迹后，对比爬升、海拔、开放情况和赛道重合度。沿途随缘观察动植物。','界头镇拍田园与山脊。看花期和天气决定是否改去火山地热景区。','按组委会通知领物、核对装备和接驳。下午留给休息。','3 月 21 日 · 高黎贡超级山径赛 TCZ35。分区、发枪时间与起终点待参赛手册确认。','和顺古镇喝咖啡、拍街巷。按恢复情况决定是否去北海湿地。','自驾到芒市，下午逛市场，傍晚拍金塔，晚餐试试傣味。','芒市吃早餐，留出加油、还车和候机时间，飞回长沙。']
-let data=JSON.parse($('seed').textContent),online=false,key='trail35-'+(data.copy||location.pathname),tab=0,day=0
-const token=location.origin==='https://yaosai123.cn'&&/^#access=[a-f0-9]{64}$/.test(location.hash)?location.hash.slice(8):''
-online=!!token
-if(online)history.replaceState(null,'',location.pathname)
-else try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
-let state=online?'连接中…':'本机草稿 · 不同步',pending=new Set(),rev={},role='',dirty=false,busy=false,timer
-const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-function showStatus(s){state=s;if($('status'))$('status').textContent=s}
-function save(k,v){
-data[k]=v
-if(!online){try{localStorage.setItem(key,JSON.stringify(data));showStatus('本机草稿 · 已保存')}catch{showStatus('请导出保存')}return}
-pending.add(k);showStatus('有未保存修改…');clearTimeout(timer);timer=setTimeout(sync,500)
-}
-function refresh(){if(dirty&&!document.activeElement.matches('input,textarea')){dirty=false;render()}}
-async function sync(){
-if(busy)return
-busy=true
-const sent=[...pending].slice(0,10).map(k=>({k,v:data[k],r:rev[k]||0}))
+(()=>{
+if(location.hash)history.replaceState(null,'',location.pathname)
+const form=document.querySelector('form'),msg=document.querySelector('p'),btn=form.querySelector('button'),key='trailSession'
+async function enter(token){
+if(!token&&form.querySelector('#pass').value!==''){msg.textContent='密码错误';form.querySelector('#pass').value='';return}
+btn.disabled=true;msg.textContent='正在连接…'
 try{
-const res=await fetch('https://154.36.135.118:28800/trail-sync',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(sent),signal:AbortSignal.timeout(12000),referrerPolicy:'no-referrer'})
-if(!res.ok){showStatus('同步失败 '+res.status+' · 请检查入口或导出备份');return}
-const next=await res.json()
-if(!role){role=next.role;dirty=true}
-for(const c of sent)if(!next.conflict.includes(c.k)&&data[c.k]===c.v)pending.delete(c.k)
-for(const {k,v,r} of next.fields){
-if(next.conflict.includes(k)){
-if(!confirm('同行人也修改了这一项。云端内容为「'+String(v).slice(0,140)+'」。确定用你的版本覆盖？取消将保留云端版本。')){pending.delete(k);document.activeElement.blur()}
-}else if(pending.has(k)&&!sent.some(c=>c.k===k))continue
-rev[k]=r
-if(!pending.has(k)&&data[k]!==v){data[k]=v;dirty=true}
+const r=await fetch('https://154.36.135.118:28800/trail-sync',{method:'POST',headers:token?{Authorization:'Bearer '+token}:{'Content-Type':'application/json'},body:token?'resume':JSON.stringify({username:form.querySelector('#user').value.trim()}),signal:AbortSignal.timeout(15000)})
+if(r.status===401){sessionStorage.removeItem(key);msg.textContent=token?'请重新登录':'用户名错误';return}
+if(!r.ok)throw Error()
+const result=await r.json()
+sessionStorage.setItem(key,token||result.token)
+document.open();document.write(result.page);document.close()
+}catch{msg.textContent='连接失败，请稍后重试'}finally{btn.disabled=false}
 }
-refresh()
-showStatus(pending.size?'有未保存修改…':(role==='owner'?'发起人':'同行人')+' · 云端已同步')
-}catch{showStatus('暂未同步 · 重试中，请勿关闭')}finally{busy=false}
-}
-window.addEventListener('beforeunload',e=>{if(pending.size){e.preventDefault();e.returnValue=''}})
-document.addEventListener('focusout',()=>setTimeout(refresh,100))
-function field(k,title,v='',multi=false){let lock=role==='guest'&&/^(a|review)/.test(k);let a=(lock?' readonly ':'')+' maxlength=4000 '+' oninput="save(\''+k+'\',this.value)"',x=esc(data[k]??v);return '<label>'+title+'</label>'+(multi?'<textarea rows="3"'+a+'>'+x+'</textarea>':'<input'+a+' value="'+x+'">')}
-function render(){ $('panel').inert=online&&!role;
-$('tabs').innerHTML=['每日行程','出发清单','双人预算','完赛回顾'].map((t,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+t+'</button>').join('')+'<small id=status>'+state+'</small>'
-$('days').innerHTML=names.map((t,i)=>'<button class="'+(!tab&&day===i?'on':'')+'" onclick="day='+i+';tab=0;render()"><b>03.'+(17+i)+' 周'+'三四五六日一二三'[i]+'</b>'+t+(i===4?' <i>●</i>':'')+'</button>').join('')
-let h=''
-if(!tab)h='<small>DAY 0'+(day+1)+'　 /　 03.'+(17+day)+'　·　暂定</small><h2>'+names[day]+'</h2>'+field('p'+day,'当天安排',plans[day],true)+field('h'+day,'住宿与交通',day<6?'腾冲 · 待订':day===6?'芒市 · 待订':'返程')+field('a'+day,'发起人备注 · 双方可见','',true)+field('b'+day,'同行人备注 · 双方可见','',true)
-if(tab===1){let items=['核对报名结果与参赛手册','确认往返机票','预订住宿和异地还车','确认徒步路线与开放情况','按官方清单检查强制装备','越野鞋、背包、软水壶','相机、电池与存储卡'],ids=items.map((_,i)=>String(i)).concat(Object.keys(data).filter(k=>/^taskx/.test(k)).map(k=>k.slice(4))).filter(i=>!data['del'+i]);h='<h2>出发清单 · '+ids.filter(i=>data['ok'+i]).length+' / '+ids.length+'</h2>'+ids.map(i=>'<div class=item><input type=checkbox '+(data['ok'+i]?'checked':'')+' onchange="save(\'ok'+i+'\',this.checked);render()"><input maxlength=4000 value="'+esc(data['task'+i]??items[i])+'" oninput="save(\'task'+i+'\',this.value)"><button onclick="save(\'del'+i+'\',true);render()">×</button></div>').join('')+'<button onclick="save(\'taskx\'+Date.now(),\'\');render()">＋ 添加事项</button>'}
-if(tab===2)h='<h2>两人合计 · 人民币</h2>'+['往返机票','租车、油费与停车','七晚住宿','赛事报名','餐饮与门票','其他'].map((t,i)=>field('cost'+i,t,'')).join('')+'<hr><strong id=sum></strong>'
-if(tab===3)h='<small>2026.11.29　 /　 福建</small><h2>大武夷超级山径赛 · 20K</h2><strong>3:41:32</strong><p>首次越野完赛　·　21.9 km　·　累计爬升 629 m</p><hr>'+field('review','哪些经验想带到高黎贡？','',true)
-$('panel').innerHTML=h;total()}
-function total(){if($('sum')){let s=Array.from({length:6},(_,i)=>Number(data['cost'+i]||0)).reduce((a,b)=>a+b);$('sum').textContent=isFinite(s)?'共 ¥'+s.toFixed(2)+'　人均 ¥'+(s/2).toFixed(2):'请填写数字'}}
-document.addEventListener('input',total)
-function downloadPlan(){let doc=document.documentElement.cloneNode(true);doc.querySelector('#seed').textContent=JSON.stringify({...data,copy:Date.now()}).replaceAll('<','\\u003c');for(let id of ['art','panel','days','tabs'])doc.querySelector('#'+id).innerHTML='';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='高黎贡-'+Date.now()+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-render();if(online){sync();setInterval(()=>{if(!document.hidden||pending.size)sync()},3000)}
+form.onsubmit=e=>{e.preventDefault();enter('')}
+const saved=sessionStorage.getItem(key);if(saved)enter(saved)
+})()
 </script></html>
-
